@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Liang Zhaowen (A214084) — AquaTrack Engineering Portfolio</title>
+<style>
+  :root {
+    --navy: #0b1f33;
+    --navy-2: #12314d;
+    --sea: #0e7490;
+    --aqua: #06b6d4;
+    --mint: #10b981;
+    --paper: #f4f8fb;
+    --card: #ffffff;
+    --ink: #162231;
+    --muted: #5c6b7a;
+    --line: #dbe6ef;
+    --shadow: 0 14px 34px rgba(11, 31, 51, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+  }
+
+  a { color: inherit; }
+
+  .nav-shell {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: rgba(11, 31, 51, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .logo-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--aqua), var(--mint));
+    display: grid;
+    place-items: center;
+    color: #062030;
+    font-weight: 900;
+    font-size: 13px;
+  }
+  .logo small {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    color: #9fb6c9;
+    line-height: 1.1;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .nav-links a {
+    color: #cfe4f2;
+    text-decoration: none;
+    padding: 5px 2px;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-links a:hover {
+    color: #fff;
+    border-bottom-color: var(--aqua);
+  }
+
+  .hero {
+    background:
+      radial-gradient(circle at 85% 15%, rgba(6,182,212,0.22), transparent 35%),
+      linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #0a3a4d 100%);
+    color: #fff;
+    padding: 58px 20px 42px;
+    border-bottom: 4px solid var(--aqua);
+  }
+  .hero-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 28px;
+    align-items: end;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--aqua);
+  }
+  .hero h1 {
+    margin: 10px 0 12px;
+    font-size: clamp(34px, 5.2vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: #67e8f9;
+  }
+  .hero p {
+    margin: 0;
+    max-width: 680px;
+    color: #c7dce9;
+    font-size: 15px;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08);
+    color: #e6f7ff;
+  }
+  .tag.sdg {
+    background: rgba(16,185,129,0.18);
+    border-color: rgba(16,185,129,0.45);
+    color: #a7f3d0;
+  }
+
+  .id-panel {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+  .id-panel .label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9cc2d8;
+    font-weight: 800;
+  }
+  .id-panel h2 {
+    margin: 6px 0 10px;
+    font-size: 22px;
+  }
+  .id-panel p {
+    font-size: 13px;
+    margin: 4px 0;
+    color: #d7eaf5;
+  }
+  .id-panel a {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--aqua);
+    color: #05232f;
+    font-weight: 800;
+    font-size: 12px;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 9px;
+  }
+
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 70px;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: -34px 0 34px;
+    position: relative;
+    z-index: 2;
+  }
+  .metric {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .metric span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .metric strong {
+    font-size: 22px;
+    color: var(--navy);
+  }
+
+  section {
+    margin-top: 34px;
+    scroll-margin-top: 72px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -0.02em;
+  }
+  .sec-head span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .log-list {
+    display: grid;
+    gap: 18px;
+  }
+  .log-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--sea);
+  }
+  .log-item.alt { border-left-color: var(--mint); }
+  .log-side {
+    border-right: 1px dashed var(--line);
+    padding-right: 12px;
+  }
+  .log-side .code {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--sea);
+    text-transform: uppercase;
+  }
+  .log-side h3 {
+    margin: 6px 0 6px;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .log-side p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .log-body p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #304253;
+  }
+
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 4px;
+  }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn.sea { background: var(--sea); }
+  .btn.line {
+    background: #fff;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+  }
+
+  .video-box {
+    position: relative;
+    padding-top: 56.25%;
+    margin: 12px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #06131f;
+    border: 1px solid #163247;
+  }
+  .video-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .project-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .project-card .banner {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--sea);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .project-card.p2 .banner { background: var(--mint); }
+  .project-card h3 {
+    margin: 10px 0 6px;
+    font-size: 24px;
+  }
+  .project-card h4 {
+    margin: 14px 0 4px;
+    font-size: 14px;
+    color: var(--sea);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #e8f6fb;
+    color: #0e5a72;
+    border: 1px solid #cce8f2;
+  }
+
+  .reflect-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .reflect-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .reflect-box b {
+    display: block;
+    color: var(--sea);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .reflect-box p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .skill-group {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .skill-group h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--navy);
+  }
+  .skill-group .pill { margin: 3px 2px; display: inline-block; }
+
+  .res-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .res-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .res-card ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+  }
+  .res-card a {
+    color: var(--sea);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  footer {
+    background: var(--navy);
+    color: #9fc3d8;
+    padding: 24px 20px;
+    font-size: 12px;
+  }
+  footer .fwrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  footer a { color: #67e8f9; text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .hero-wrap { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .log-item { grid-template-columns: 1fr; }
+    .log-side { border-right: 0; border-bottom: 1px dashed var(--line); padding: 0 0 10px; }
+    .reflect-grid { grid-template-columns: repeat(2, 1fr); }
+    .skill-groups { grid-template-columns: 1fr; }
+    .res-wrap { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav-shell">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-dot">AQ</div>
+      <div>AquaTrack<small>Engineering e-Portfolio · TTTM2213</small></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#profile">Profile</a>
+      <a href="#labs">Labs</a>
+      <a href="#projects">Projects</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#skills">Skills</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="profile">
+  <div class="hero-wrap">
+    <div>
+      <div class="eyebrow">Mobile Application Programming · Project 2</div>
+      <h1>AquaTrack <em>e-Portfolio</em><br>From water log to smart routine.</h1>
+      <p>
+        I am Liang Zhaowen. AquaTrack started as a static Compose layout and grew into a
+        connected Android application with scientific hydration goals, live weather data,
+        device sensors, Room persistence and a Firebase community water-saving wall.
+      </p>
+      <div class="hero-tags">
+        <span class="tag sdg">SDG 3 · Good Health and Well-being</span>
+        <span class="tag">Matric A214084</span>
+        <span class="tag">Dr Rimaniza Zainal Abidin</span>
+        <span class="tag">AquaTrack 2.0</span>
+      </div>
+    </div>
+
+    <div class="id-panel">
+      <div class="label">Student profile</div>
+      <h2>Liang Zhaowen</h2>
+      <p><strong>Matric:</strong> A214084</p>
+      <p><strong>Programme:</strong> TTTM2213 Mobile Application Programming</p>
+      <p><strong>Instructor:</strong> Dr Rimaniza Zainal Abidin</p>
+      <p><strong>Learning goal:</strong> Build reliable Compose apps using MVVM, local storage, REST APIs, hardware sensors and cloud sync.</p>
+      <a href="#labs">Open lab archive ↓</a>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <div class="metrics">
+    <div class="metric"><span>Labs completed</span><strong>5</strong></div>
+    <div class="metric"><span>Project screens</span><strong>9</strong></div>
+    <div class="metric"><span>Technical pillars</span><strong>4</strong></div>
+    <div class="metric"><span>SDG focus</span><strong>SDG 3</strong></div>
+  </div>
+
+  <!-- LAB ARCHIVE -->
+  <section id="labs">
+    <div class="sec-head">
+      <h2>Lab archive</h2>
+      <span>Chronological build from static UI to persistent data</span>
+    </div>
+
+    <div class="log-list">
+
+      <!-- Lab 1 -->
+      <article class="log-item">
+        <div class="log-side">
+          <div class="code">Lab 01</div>
+          <h3>Compose layout foundations</h3>
+          <p>Column · Row · Box · Modifier</p>
+        </div>
+        <div class="log-body">
+          <p>
+            <strong>Build summary:</strong> I created the first static AquaTrack screen using a
+            full-screen Box for the background, a Column for vertical sections, Rows for top bar and
+            statistic strips, and Box nesting for the circular progress area.
+          </p>
+          <p>
+            <strong>Reflection:</strong> The main lesson was understanding Modifier order. Putting
+            <code>background</code> before <code>padding</code> makes the colour fill the padded area,
+            while the opposite order leaves the padding outside. I also learned to use <code>sp</code> for
+            text and <code>dp</code> for sizes and spacing.
+          </p>
+
+          <div class="video-box">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/D9kYtUlytbI?rel=0"
+              title="Lab 1 VSR"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="link-row">
+            <a class="btn sea" href="https://youtube.com/shorts/D9kYtUlytbI" target="_blank" rel="noopener">Watch Lab 1 VSR</a>
+            <a class="btn line" href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project1" target="_blank" rel="noopener">Related repo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 2 -->
+      <article class="log-item alt">
+        <div class="log-side">
+          <div class="code">Lab 02</div>
+          <h3>Interaction and state</h3>
+          <p>TextField · Button · mutableStateOf</p>
+        </div>
+        <div class="log-body">
+          <p>
+            <strong>Build summary:</strong> I added an amount input field and an Add button. The
+            entered text is stored in <code>userInput</code>, and the current total is stored in
+            <code>totalIntake</code>.
+          </p>
+          <p>
+            <strong>Reflection:</strong> I learned how Compose reacts to state changes. When the button
+            is clicked, <code>toIntOrNull() ?: 0</code> safely converts the input, the total is updated and
+            the text field is cleared. Because the value is held by <code>mutableStateOf</code>, Compose
+            recomposes the progress ring and percentage automatically.
+          </p>
+
+          <div class="video-box">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/USti7kJpVEk?rel=0"
+              title="Lab 2 VSR"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="link-row">
+            <a class="btn sea" href="https://youtube.com/shorts/USti7kJpVEk" target="_blank" rel="noopener">Watch Lab 2 VSR</a>
+            <a class="btn line" href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project1" target="_blank" rel="noopener">Related repo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 3 -->
+      <article class="log-item">
+        <div class="log-side">
+          <div class="code">Lab 03</div>
+          <h3>Material 3 &amp; animation</h3>
+          <p>Theme · Card · animateContentSize</p>
+        </div>
+        <div class="log-body">
+          <p>
+            <strong>Build summary:</strong> I applied a custom blue/white Material 3 theme, replaced
+            hardcoded colours with <code>MaterialTheme.colorScheme</code>, wrapped content in Cards, and
+            added an expandable detail section to log cards.
+          </p>
+          <p>
+            <strong>Reflection:</strong> Using a theme makes every component consistent and easy to
+            change in one place. The animation was added with a boolean <code>expanded</code> state plus
+            <code>Modifier.animateContentSize()</code>; tapping a card smoothly expands extra information
+            instead of jumping instantly.
+          </p>
+
+          <div class="video-box">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/4f536nwoGK4?rel=0"
+              title="Lab 3 VSR"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="link-row">
+            <a class="btn sea" href="https://youtube.com/shorts/4f536nwoGK4" target="_blank" rel="noopener">Watch Lab 3 VSR</a>
+            <a class="btn line" href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project1" target="_blank" rel="noopener">Related repo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 4 -->
+      <article class="log-item alt">
+        <div class="log-side">
+          <div class="code">Lab 04</div>
+          <h3>Navigation &amp; shared ViewModel</h3>
+          <p>NavHost · routes · StateFlow</p>
+        </div>
+        <div class="log-body">
+          <p>
+            <strong>Build summary:</strong> I split the app into multiple screens and wired them with
+            Navigation Compose. A single <code>AppViewModel</code> is created outside the
+            <code>NavHost</code>, so Home, Details and Profile all use the same state instance.
+          </p>
+          <p>
+            <strong>Reflection:</strong> Earlier labs lost data when the screen changed. Moving state
+            into a shared ViewModel solved this. I also passed values through route arguments and read
+            them from <code>backStackEntry.arguments</code>, which taught me the difference between
+            navigation parameters and shared state.
+          </p>
+
+          <div class="video-box">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/qLize17V3Es?rel=0"
+              title="Lab 4 VSR"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="link-row">
+            <a class="btn sea" href="https://youtube.com/shorts/qLize17V3Es" target="_blank" rel="noopener">Watch Lab 4 VSR</a>
+            <a class="btn line" href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project1" target="_blank" rel="noopener">Related repo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 5 -->
+      <article class="log-item">
+        <div class="log-side">
+          <div class="code">Lab 05</div>
+          <h3>Room local persistence</h3>
+          <p>Entity · DAO · Repository</p>
+        </div>
+        <div class="log-body">
+          <p>
+            <strong>Build summary:</strong> I replaced in-memory lists with Room Database.
+            <code>WaterLogEntity</code> defines the table, <code>WaterLogDao</code> provides insert,
+            Flow query, delete-by-id and clear-all, and <code>WaterLogRepository</code> sits between the
+            ViewModel and DAO.
+          </p>
+          <p>
+            <strong>Reflection:</strong> I verified persistence by adding a log, closing the app and
+            reopening it. The data remained because it was stored in SQLite. I also opened Database
+            Inspector and confirmed the <code>water_logs</code> table rows. The Flow returned by the DAO
+            automatically updates the UI whenever the database changes.
+          </p>
+
+          <div class="video-box">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/IsYCloqmRCI?rel=0"
+              title="Lab 5 VSR"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="link-row">
+            <a class="btn sea" href="https://youtube.com/shorts/IsYCloqmRCI" target="_blank" rel="noopener">Watch Lab 5 VSR</a>
+            <a class="btn line" href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project2" target="_blank" rel="noopener">Related repo</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <h2>Project submissions</h2>
+      <span>Project 1: multi-screen app · Project 2: connected four-pillar app</span>
+    </div>
+
+    <article class="project-card">
+      <div class="banner">Project 1</div>
+      <h3>AquaTrack — SDG 3 health and hydration tracker</h3>
+      <p>
+        <strong>Problem:</strong> People often forget to drink enough water and do not have a simple
+        way to see whether they are reaching a healthy daily target.
+      </p>
+      <p>
+        <strong>Solution:</strong> AquaTrack provides a five-screen flow with a science-based goal
+        calculator, water-intake and water-saving logs, shared ViewModel state and achievement badges.
+        The goal formula uses body weight and exercise duration.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Navigation Compose</span>
+        <span class="pill">ViewModel</span>
+        <span class="pill">StateFlow</span>
+        <span class="pill">Material 3</span>
+      </div>
+      <h4>Lessons learned</h4>
+      <p>
+        Separating the data class, ViewModel and screen composables made the project easier to debug.
+        I also learned to check consistency between the summary ring and the history list after reset
+        or delete operations.
+      </p>
+      <div class="video-box">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/u9ThiVgbn-g?rel=0"
+          title="Project 1 VSR"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="link-row">
+        <a class="btn sea" href="https://youtube.com/shorts/u9ThiVgbn-g" target="_blank" rel="noopener">Watch Project 1 VSR</a>
+        <a class="btn line" href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project1" target="_blank" rel="noopener">Project 1 GitHub</a>
+      </div>
+    </article>
+
+    <article class="project-card p2">
+      <div class="banner">Project 2</div>
+      <h3>AquaTrack 2.0 — persistent, connected and sensor-aware</h3>
+      <p>
+        <strong>Problem:</strong> A simple water log cannot react to hot weather, cannot capture
+        physical activity automatically, and cannot share progress with a community.
+      </p>
+      <p>
+        <strong>Solution:</strong> I expanded the app to nine screens and integrated four pillars:
+        local Room persistence, live Open-Meteo weather through Retrofit, GPS and accelerometer
+        sensors, and Firebase Firestore community donations.
+      </p>
+
+      <h4>Four pillars</h4>
+      <div class="pill-row">
+        <span class="pill">Room Database</span>
+        <span class="pill">Retrofit + Open-Meteo</span>
+        <span class="pill">GPS LocationManager</span>
+        <span class="pill">Accelerometer shake-to-log</span>
+        <span class="pill">Firebase Firestore</span>
+      </div>
+
+      <h4>Lessons learned</h4>
+      <p>
+        Testing each pillar separately before combining them was the key. Retrofit needed internet
+        permission and suspend functions; Room needed KSP and a DAO returning Flow; the sensor needed
+        registration in DisposableEffect and unregistering on dispose; Firestore needed snapshot
+        listeners to update the community feed in real time.
+      </p>
+
+      <div class="video-box">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/GxwSWhzWe4A?rel=0"
+          title="Project 2 VSR"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="link-row">
+        <a class="btn sea" href="https://youtu.be/GxwSWhzWe4A" target="_blank" rel="noopener">Watch Project 2 VSR</a>
+        <a class="btn line" href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project2" target="_blank" rel="noopener">Project 2 GitHub</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- REFLECTION -->
+  <section id="reflection">
+    <div class="sec-head">
+      <h2>Reflection &amp; learning journey</h2>
+      <span>From static UI to connected architecture</span>
+    </div>
+    <p style="max-width:860px;color:#3b4c5c">
+      The biggest change across the semester was moving from “drawing a screen” to designing a data
+      flow. Lab 1 and Lab 2 taught how layout and state work; Lab 3 improved visual consistency;
+      Lab 4 introduced navigation and shared ViewModel state; Lab 5 made data survive app restarts
+      with Room. Project 2 then required coordinating external weather data, phone sensors, local
+      database writes and cloud synchronization in one app.
+    </p>
+
+    <div class="reflect-grid">
+      <div class="reflect-box">
+        <b>01 · Local</b>
+        <p>Room DAO and Repository store personal logs offline and update UI through Flow/StateFlow.</p>
+      </div>
+      <div class="reflect-box">
+        <b>02 · Internet</b>
+        <p>Retrofit calls Open-Meteo with latitude and longitude to fetch temperature and humidity.</p>
+      </div>
+      <div class="reflect-box">
+        <b>03 · Device</b>
+        <p>GPS provides location; accelerometer detects shaking and automatically logs 250 ml.</p>
+      </div>
+      <div class="reflect-box">
+        <b>04 · Community</b>
+        <p>Firestore snapshot listeners synchronize the shared water-saving wall in real time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <h2>Skills &amp; tech stack</h2>
+      <span>Tools used in labs and projects</span>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h4>UI &amp; Design</h4>
+        <span class="pill">Kotlin</span>
+        <span class="pill">Jetpack Compose</span>
+        <span class="pill">Material 3</span>
+        <span class="pill">Cards &amp; Theme</span>
+        <span class="pill">Animation</span>
+      </div>
+      <div class="skill-group">
+        <h4>State &amp; Architecture</h4>
+        <span class="pill">ViewModel</span>
+        <span class="pill">StateFlow</span>
+        <span class="pill">Navigation Compose</span>
+        <span class="pill">Repository pattern</span>
+      </div>
+      <div class="skill-group">
+        <h4>Data, Network &amp; Hardware</h4>
+        <span class="pill">Room Database</span>
+        <span class="pill">DAO / KSP</span>
+        <span class="pill">Retrofit / Gson</span>
+        <span class="pill">Firebase Firestore</span>
+        <span class="pill">GPS &amp; Accelerometer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <div class="sec-head">
+      <h2>Resources &amp; references</h2>
+      <span>APIs, documentation and AI acknowledgement</span>
+    </div>
+    <div class="res-wrap">
+      <div class="res-card">
+        <strong>APIs and documentation</strong>
+        <ul>
+          <li><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Weather API</a> — live temperature and humidity</li>
+          <li><a href="https://developer.android.com/jetpack/compose" target="_blank" rel="noopener">Jetpack Compose documentation</a></li>
+          <li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener">Android Room persistence library</a></li>
+          <li><a href="https://developer.android.com/develop/sensors-and-location" target="_blank" rel="noopener">Android sensors and location documentation</a></li>
+          <li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener">Firebase Firestore documentation</a></li>
+          <li><a href="https://m3.material.io/" target="_blank" rel="noopener">Material Design 3 guidelines</a></li>
+        </ul>
+      </div>
+      <div class="res-card">
+        <strong>Project and lab repositories</strong>
+        <ul>
+          <li><a href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project1" target="_blank" rel="noopener">Project 1 GitHub repository</a></li>
+          <li><a href="https://github.com/a214084/A214084_LiangZhaowen_DrRimaniza_Project2" target="_blank" rel="noopener">Project 2 GitHub repository</a></li>
+        </ul>
+        <p style="font-size:13px;color:#5c6b7a;margin-top:12px">
+          <strong>AI assistance acknowledgement:</strong> I used AI tools to check Compose syntax,
+          resolve Gradle/KSP build errors and help structure this portfolio. All application logic
+          was integrated, tested and explained by me during the live Q&amp;A.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fwrap">
+    <div>© 2026 Liang Zhaowen · A214084 · TTTM2213 Mobile Application Programming · Instructor: Dr Rimaniza</div>
+    <div><a href="#">Back to top ↑</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
